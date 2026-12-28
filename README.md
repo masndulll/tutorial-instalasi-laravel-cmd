@@ -61,27 +61,16 @@ where php
 
 Cocokkan angka depan dari hasil `php -v` dengan tabel ini sebelum menentukan versi project:
 
-<table>
-  <thead>
-    <tr>
-      <th><small>Versi PHP</small></th>
-      <th><small>Laravel yang Bisa Dipakai</small></th>
-      <th><small>Rekomendasi</small></th>
-      <th><small>Constraint Versi (<code>composer</code>)</small></th>
-      <th><small>Catatan</small></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><small><strong>PHP 7.2.x</strong></small></td><td><small>Laravel 6 (<em>7.2.5+ bisa 7</em>)</small></td><td><small>Laravel 6</small></td><td><small><code>^6.0</code></small></td><td><small>Sudah EOL, wajib upgrade PHP</small></td></tr>
-    <tr><td><small><strong>PHP 7.3.x</strong></small></td><td><small>Laravel 6, 7, 8</small></td><td><small>Laravel 8</small></td><td><small><code>^8.0</code></small></td><td><small>Sudah EOL, wajib upgrade PHP</small></td></tr>
-    <tr><td><small><strong>PHP 7.4.x</strong></small></td><td><small>Laravel 6, 7, 8</small></td><td><small>Laravel 8</small></td><td><small><code>^8.0</code></small></td><td><small>Umum di XAMPP lama, disarankan upgrade</small></td></tr>
-    <tr><td><small><strong>PHP 8.0.x</strong></small></td><td><small>Laravel 6, 7, 8, 9 (<em>9 butuh 8.0.2+</em>)</small></td><td><small>Laravel 9</small></td><td><small><code>^9.0</code></small></td><td><small>Sudah EOL, disarankan upgrade</small></td></tr>
-    <tr><td><small><strong>PHP 8.1.x</strong></small></td><td><small>Laravel 8, 9, 10</small></td><td><small>Laravel 10</small></td><td><small><code>^10.0</code></small></td><td><small>Mentok di Laravel 10</small></td></tr>
-    <tr><td><small><strong>PHP 8.2.x</strong></small></td><td><small>Laravel 9, 10, 11, 12</small></td><td><small>Laravel 12 (<em>atau 11</em>)</small></td><td><small><code>^12.0</code></small></td><td><small>Aman untuk belajar & project modern</small></td></tr>
-    <tr><td><small><strong>PHP 8.3.x</strong></small></td><td><small>Laravel 10, 11, 12 (<em>cek docs untuk 13+</em>)</small></td><td><small>Laravel 12 / terbaru</small></td><td><small><code>^12.0</code></small></td><td><small>Fleksibel untuk rilis terbaru</small></td></tr>
-    <tr><td><small><strong>PHP 8.4+</strong></small></td><td><small>Laravel 11, 12 (<em>patch baru</em>) / terbaru</small></td><td><small>Versi terbaru</small></td><td><small>Tanpa constraint</small></td><td><small>Cek docs resmi untuk Laravel 13+</small></td></tr>
-  </tbody>
-</table>
+| Versi PHP | Versi Laravel yang kompatibel | Rekomendasi & catatan |
+| :--- | :--- | :--- |
+| **7.2.x** | 6 (7.2.5+ juga bisa 7) | Laravel 6 · `^6.0` · EOL, upgrade PHP |
+| **7.3.x** | 6, 7, 8 | Laravel 8 · `^8.0` · EOL, upgrade PHP |
+| **7.4.x** | 6, 7, 8 | Laravel 8 · `^8.0` · XAMPP lama, sebaiknya upgrade |
+| **8.0.x** | 6, 7, 8, 9 (9 perlu 8.0.2+) | Laravel 9 · `^9.0` · EOL, sebaiknya upgrade |
+| **8.1.x** | 8, 9, 10 | Laravel 10 · `^10.0` · maksimum Laravel 10 |
+| **8.2.x** | 9, 10, 11, 12 | Laravel 12 (atau 11) · `^12.0` |
+| **8.3.x** | 10, 11, 12 (cek docs untuk 13+) | Laravel 12/terbaru · `^12.0` |
+| **8.4+** | 11, 12 (patch baru)/terbaru | Terbaru · cek dokumentasi resmi |
 
 > Untuk **Laravel 13 ke atas** dan status dukungan/EOL terbaru, cek langsung di [dokumentasi resmi Laravel](https://laravel.com/docs).
 
