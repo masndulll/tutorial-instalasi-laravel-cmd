@@ -5,10 +5,10 @@
 <p><strong>Panduan Lengkap dari Nol • XAMPP • Cek PHP & Ekstensi • Composer • Multi-Versi Laravel</strong></p>
 
 <p>
-  <img src="[https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge)" alt="Windows">
-  <img src="[https://img.shields.io/badge/Terminal-CMD-1E1E1E?style=for-the-badge](https://img.shields.io/badge/Terminal-CMD-1E1E1E?style=for-the-badge)" alt="CMD">
-  <img src="[https://img.shields.io/badge/Dependency-Composer-885630?style=for-the-badge](https://img.shields.io/badge/Dependency-Composer-885630?style=for-the-badge)" alt="Composer">
-  <img src="[https://img.shields.io/badge/Framework-Laravel-FF2D20?style=for-the-badge](https://img.shields.io/badge/Framework-Laravel-FF2D20?style=for-the-badge)" alt="Laravel">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge" alt="Windows">
+  <img src="https://img.shields.io/badge/Terminal-CMD-1E1E1E?style=for-the-badge" alt="CMD">
+  <img src="https://img.shields.io/badge/Dependency-Composer-885630?style=for-the-badge" alt="Composer">
+  <img src="https://img.shields.io/badge/Framework-Laravel-FF2D20?style=for-the-badge" alt="Laravel">
 </p>
 
 </div>
@@ -36,8 +36,6 @@ Jika folder belum ada (atau belum install XAMPP):
 2. Daftarkan folder `C:\xampp\php` ke **Environment Variables → Path** Windows, lalu tutup dan buka ulang CMD.
 3. **Lokasi folder project:** Laravel tidak wajib ditaruh di `C:\xampp\htdocs` karena punya server bawaan sendiri (`php artisan serve`). Lebih aman taruh di folder terpisah (misal `D:\proyek-laravel`) supaya tidak ikut terhapus saat XAMPP bermasalah/install ulang. *(Di XAMPP, **MySQL** wajib nyala untuk database, sedangkan **Apache** cukup nyala saat membuka phpMyAdmin.)*
 
-![Cek Folder PHP di XAMPP](images/01-xampp-php.png)
-
 ---
 
 ## 2. Cek Versi & Lokasi PHP
@@ -57,24 +55,33 @@ where php
 * **Sudah install baru tapi masih kebaca lama:** Cek output `where php`, buka **Environment Variables → Path**, pindah folder PHP terbaru ke urutan paling atas (atau hapus path lama), lalu buka ulang CMD.
 * **Tidak mau upgrade PHP:** Lanjut ke Langkah 3 untuk menyesuaikan versi Laravel dengan PHP yang terpasang.
 
-![Cek Versi PHP](images/02-cek-php.png)
-
 ---
 
 ## 3. Tabel Kecocokan Versi PHP ke Laravel
 
 Cocokkan angka depan dari hasil `php -v` dengan tabel ini sebelum menentukan versi project:
 
-| Versi PHP | Laravel yang Bisa Dipakai | Rekomendasi | Constraint Versi (`composer`) | Catatan |
-| :--- | :--- | :--- | :--- | :--- |
-| **PHP 7.2.x** | Laravel 6 *(7.2.5+ bisa 7)* | Laravel 6 | `"^6.0"` | Sudah EOL, wajib upgrade PHP |
-| **PHP 7.3.x** | Laravel 6, 7, 8 | Laravel 8 | `"^8.0"` | Sudah EOL, wajib upgrade PHP |
-| **PHP 7.4.x** | Laravel 6, 7, 8 | Laravel 8 | `"^8.0"` | Umum di XAMPP lama, disarankan upgrade |
-| **PHP 8.0.x** | Laravel 6, 7, 8, 9 *(9 butuh 8.0.2+)* | Laravel 9 | `"^9.0"` | Sudah EOL, disarankan upgrade |
-| **PHP 8.1.x** | Laravel 8, 9, 10 | Laravel 10 | `"^10.0"` | Mentok di Laravel 10 |
-| **PHP 8.2.x** | Laravel 9, 10, 11, 12 | Laravel 12 *(atau 11)* | `"^12.0"` | Aman untuk belajar & project modern |
-| **PHP 8.3.x** | Laravel 10, 11, 12 *(cek docs untuk 13+)* | Laravel 12 / terbaru | `"^12.0"` | Fleksibel untuk rilis terbaru |
-| **PHP 8.4+** | Laravel 11, 12 *(patch baru)* / terbaru | Versi terbaru | Tanpa constraint | Cek docs resmi untuk Laravel 13+ |
+<table>
+  <thead>
+    <tr>
+      <th><small>Versi PHP</small></th>
+      <th><small>Laravel yang Bisa Dipakai</small></th>
+      <th><small>Rekomendasi</small></th>
+      <th><small>Constraint Versi (<code>composer</code>)</small></th>
+      <th><small>Catatan</small></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><small><strong>PHP 7.2.x</strong></small></td><td><small>Laravel 6 (<em>7.2.5+ bisa 7</em>)</small></td><td><small>Laravel 6</small></td><td><small><code>^6.0</code></small></td><td><small>Sudah EOL, wajib upgrade PHP</small></td></tr>
+    <tr><td><small><strong>PHP 7.3.x</strong></small></td><td><small>Laravel 6, 7, 8</small></td><td><small>Laravel 8</small></td><td><small><code>^8.0</code></small></td><td><small>Sudah EOL, wajib upgrade PHP</small></td></tr>
+    <tr><td><small><strong>PHP 7.4.x</strong></small></td><td><small>Laravel 6, 7, 8</small></td><td><small>Laravel 8</small></td><td><small><code>^8.0</code></small></td><td><small>Umum di XAMPP lama, disarankan upgrade</small></td></tr>
+    <tr><td><small><strong>PHP 8.0.x</strong></small></td><td><small>Laravel 6, 7, 8, 9 (<em>9 butuh 8.0.2+</em>)</small></td><td><small>Laravel 9</small></td><td><small><code>^9.0</code></small></td><td><small>Sudah EOL, disarankan upgrade</small></td></tr>
+    <tr><td><small><strong>PHP 8.1.x</strong></small></td><td><small>Laravel 8, 9, 10</small></td><td><small>Laravel 10</small></td><td><small><code>^10.0</code></small></td><td><small>Mentok di Laravel 10</small></td></tr>
+    <tr><td><small><strong>PHP 8.2.x</strong></small></td><td><small>Laravel 9, 10, 11, 12</small></td><td><small>Laravel 12 (<em>atau 11</em>)</small></td><td><small><code>^12.0</code></small></td><td><small>Aman untuk belajar & project modern</small></td></tr>
+    <tr><td><small><strong>PHP 8.3.x</strong></small></td><td><small>Laravel 10, 11, 12 (<em>cek docs untuk 13+</em>)</small></td><td><small>Laravel 12 / terbaru</small></td><td><small><code>^12.0</code></small></td><td><small>Fleksibel untuk rilis terbaru</small></td></tr>
+    <tr><td><small><strong>PHP 8.4+</strong></small></td><td><small>Laravel 11, 12 (<em>patch baru</em>) / terbaru</small></td><td><small>Versi terbaru</small></td><td><small>Tanpa constraint</small></td><td><small>Cek docs resmi untuk Laravel 13+</small></td></tr>
+  </tbody>
+</table>
 
 > Untuk **Laravel 13 ke atas** dan status dukungan/EOL terbaru, cek langsung di [dokumentasi resmi Laravel](https://laravel.com/docs).
 
@@ -112,8 +119,6 @@ notepad C:\xampp\php\php.ini
 php -m | findstr /i "curl fileinfo gd intl mbstring openssl pdo_mysql zip"
 ```
 
-![Setting Ekstensi php.ini](images/03-setting-php-ini.png)
-
 ---
 
 ## 5. Install & Cek Composer
@@ -144,8 +149,6 @@ del composer-setup.php
 ```cmd
 composer -V
 ```
-
-![Install dan Cek Composer](images/04-install-composer.png)
 
 ---
 
@@ -187,8 +190,6 @@ composer create-project "laravel/laravel:10.2.*" nama-project
 
 Ganti `nama-project` (contoh: `crud-mahasiswa`) dan ganti angka versi sesuai tabel di Langkah 3. Tunggu proses selesai sampai muncul pesan **`Application key set successfully.`**
 
-![Proses Install Laravel](images/05-create-project.png)
-
 ---
 
 ## 7. Cek Versi & Jalankan Server Lokal
@@ -208,16 +209,12 @@ Jalankan server lokal:
 php artisan serve
 ```
 
-![Output Artisan Serve](images/06-artisan-serve.png)
-
 Buka browser lalu akses alamat berikut:
 ```text
 http://127.0.0.1:8000
 ```
 
 Jika halaman awal Laravel tampil, berarti instalasi berhasil. Untuk menghentikan server di CMD, tekan **`Ctrl + C`**.
-
-![Tampilan Awal Laravel](images/07-tampilan-laravel.png)
 
 ---
 
